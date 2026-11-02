@@ -1192,22 +1192,23 @@
   renderMenu();
 </script>
 
-<!-- CHUSEOK POPUP: ~9/24 예약안내 → 9/25~9/30 휴무안내 → 10/1 자동 종료 -->
+<!-- SUNEUNG POPUP: 2026-11-20 0시부터 자동 종료 (문구·날짜만 바꿔 재활용) -->
 <div class="cs-overlay" id="csOverlay" onclick="if(event.target===this)closeCsPopup()">
-  <div class="cs-popup" role="dialog" aria-label="추석 예약 안내">
+  <div class="cs-popup" role="dialog" aria-label="수능 응원 떡 예약 안내">
     <div class="cs-head">
-      <span class="cs-head-title" id="csHeadTitle">🌕 2026 한가위 떡 &amp; 선물세트 예약 접수 중</span>
+      <span class="cs-head-title" id="csHeadTitle">📚 2026 수능 응원 떡 예약 접수 중</span>
       <button class="cs-x" aria-label="닫기" onclick="closeCsPopup()">×</button>
     </div>
     <div class="cs-body">
       <div id="csBodyMain">
-        <div class="cs-menu">한가위 선물세트 · 수제 송편 · 시그니처 망개떡 · 차례상 설기</div>
-        <div class="cs-line">· 픽업: 9월 24일(목) 오후 6시까지</div>
-        <div class="cs-line">· 택배: 9월 17일(목) 접수 마감</div>
+        <div class="cs-menu">찹쌀떡 세트 · 모듬 선물세트</div>
+        <div class="cs-line">· 수능일: 11월 19일(목)</div>
+        <div class="cs-line">· 택배 주문은 여유 있게 미리 예약해 주세요</div>
         <div class="cs-line">· 당일 한정 생산으로 조기 마감될 수 있어요</div>
+        <div class="cs-menu" style="margin:14px 0 0;">수험생 여러분, 찰떡같이 붙으세요! 🍀</div>
       </div>
       <div class="cs-tel">📞 예약 문의 <a href="tel:051-611-5475">051-611-5475</a></div>
-      <button class="cs-btn" onclick="goCsNotice()">자세히 보기</button>
+      <button class="cs-btn" onclick="goCsMenu()">메뉴 보기</button>
     </div>
     <div class="cs-foot">
       <label><input type="checkbox" id="csHideToday"> 오늘 하루 보지 않기</label>
@@ -1217,22 +1218,11 @@
 </div>
 
 <script>
+  function csToday(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
   (function(){
-    var now = new Date();
-    var PHASE2 = new Date('2026-09-25T00:00:00+09:00');
-    var END = new Date('2026-10-01T00:00:00+09:00');
-    if (now >= END) return;
-    if (now >= PHASE2) {
-      document.addEventListener('DOMContentLoaded', function(){
-        document.getElementById('csHeadTitle').textContent = '🏠 추석 연휴 휴무 안내';
-        document.getElementById('csBodyMain').innerHTML =
-          '<div class="cs-line">· 9월 25일(금) ~ 30일(수) 휴무</div>' +
-          '<div class="cs-line">· 10월 1일(목)부터 정상 영업합니다</div>' +
-          '<div class="cs-menu" style="margin:14px 0 0;">풍성하고 따뜻한 한가위 보내세요 🙏</div>';
-      });
-    }
-    var today = new Date().toISOString().slice(0,10);
-    try { if (localStorage.getItem('csPopupHide') === today) return; } catch(e){}
+    var END = new Date('2026-11-20T00:00:00+09:00');
+    if (new Date() >= END) return;
+    try { if (localStorage.getItem('csPopupHide') === csToday()) return; } catch(e){}
     window.addEventListener('load', function(){
       document.getElementById('csOverlay').classList.add('active');
     });
@@ -1240,17 +1230,16 @@
   function closeCsPopup(){
     var box = document.getElementById('csHideToday');
     if (box && box.checked) {
-      try { localStorage.setItem('csPopupHide', new Date().toISOString().slice(0,10)); } catch(e){}
+      try { localStorage.setItem('csPopupHide', csToday()); } catch(e){}
     }
     document.getElementById('csOverlay').classList.remove('active');
   }
-  function goCsNotice(){
+  function goCsMenu(){
     closeCsPopup();
-    var el = document.getElementById('notice-chuseok');
-    if (el) {
-      el.classList.add('visible');
-      var sec = document.getElementById('notice'); if (sec) sec.querySelectorAll('.fade-up').forEach(function(f){f.classList.add('visible');});
-      var y = el.getBoundingClientRect().top + window.pageYOffset - 90;
+    var sec = document.getElementById('menu');
+    if (sec) {
+      sec.querySelectorAll('.fade-up').forEach(function(f){f.classList.add('visible');});
+      var y = sec.getBoundingClientRect().top + window.pageYOffset - 70;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
   }
